@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Describing My Family - 3rd Grade Classroom Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky:#cbe4f9; --cream:#fdf8eb; --brown:#5a3e2b;
+      --coral:#f26a63; --gold:#ffd15c; --mint:#88c999; --blue:#7ec8e3;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--brown);
+      font-family:"Nunito",sans-serif;
+      background:radial-gradient(circle at 12% 18%,#fff8 0 4%,transparent 18%),var(--sky);
+      user-select:none;
+    }
+    button{font:inherit; color:inherit}
+    .topbar{max-width:1100px;margin:auto;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+    .pill,.card,.modal{
+      border:3px solid var(--brown); background:var(--cream);
+      box-shadow:0 5px 0 var(--brown); border-radius:22px;
+    }
+    .pill{border-radius:999px;box-shadow:0 4px 0 var(--brown);padding:9px 16px;cursor:pointer;font-weight:800}
+    .pill:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brown)}
+    main{max-width:1100px;margin:auto;padding:12px 18px 30px}
+    h1,h2,.poster{font-family:"Fredoka",sans-serif}
+    .title{text-align:center;font-size:clamp(44px,8vw,78px);line-height:.95;margin:12px 0 18px;
+      color:var(--coral);-webkit-text-stroke:2px var(--brown);text-shadow:0 5px 0 var(--brown)}
+    .ribbon{text-align:center;font-size:20px;padding:10px 18px;margin:0 auto 24px;max-width:720px}
+    .family-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:0 auto 26px}
+    .avatar-card{height:135px;display:grid;place-items:center;padding:8px}
+    .avatar{font-size:72px;filter:drop-shadow(2px 3px 0 #5a3e2b55)}
+    .relation{font-family:"Fredoka";font-size:14px;text-align:center}
+    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .mode{min-height:240px;padding:22px;text-align:center;cursor:pointer;transition:.15s}
+    .mode:hover{transform:translateY(-5px);box-shadow:0 10px 0 var(--brown)}
+    .mode-icon{width:64px;height:64px;margin:0 auto 12px;border:3px solid var(--brown);border-radius:18px;
+      display:grid;place-items:center;font-size:34px}
+    .tag{display:inline-block;border:2px solid var(--brown);border-radius:999px;padding:3px 10px;font-size:12px}
+    .mode h2{font-size:27px;margin:10px 0 6px}
+    .mode p{margin:0;color:#795f4c}
+    .hidden{display:none!important}
+    .game-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .progress{font-size:17px}.round{border:2px solid var(--brown);border-radius:999px;padding:4px 12px;background:var(--cream)}
+    .prompt{margin:12px 0 20px;text-align:center;padding:20px}
+    .prompt h2{font-size:clamp(24px,5vw,42px);margin:8px 0}
+    .choices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .choice{min-height:170px;padding:12px;cursor:pointer}
+    .choice:hover{transform:translateY(-4px);box-shadow:0 9px 0 var(--brown)}
+    .choice.correct{background:#d4f5e0!important}
+    .choice.wrong{background:#fde2e1!important}
+    .choice .avatar{display:block;font-size:68px;margin:8px auto}
+    .feedback{text-align:center;min-height:62px;margin-top:18px}
+    .feedback-inner{display:inline-flex;align-items:center;gap:14px;padding:10px 16px}
+    .modal-backdrop{position:fixed;inset:0;background:#5a3e2baa;z:20;display:grid;place-items:center;padding:16px}
+    .modal{width:min(1000px,100%);max-height:90vh;overflow:auto;padding:20px}
+    .modal-head{display:flex;justify-content:space-between;align-items:start}
+    .vocab-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .vocab-col h3{text-align:center;border:2px solid var(--brown);border-radius:999px;padding:5px;font-size:13px}
+    .word{width:100%;margin:6px 0;padding:8px;cursor:pointer}
+    .word .avatar{font-size:42px}
+    .summary{text-align:center;max-width:620px;margin:40px auto;padding:36px}
+    .summary h2{font-size:46px;color:var(--coral);-webkit-text-stroke:1.5px var(--brown);margin:8px}
+    .summary-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .sentence-layout{display:grid;grid-template-columns:280px 1fr;gap:18px}
+    .sentence-card{text-align:center;padding:20px}
+    .sentence-card .avatar{font-size:110px}
+    .sentence-builder{padding:18px}
+    .line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;margin:8px 0;
+      border:2px solid #bfae9d;border-radius:16px;background:#fffdf7}
+    .line button{padding:8px 12px}
+    .line button.selected{background:var(--gold)}
+    .line button.correct{background:var(--mint)}
+    .line button.incorrect{background:var(--coral);color:white}
+    @media(max-width:760px){
+      .modes{grid-template-columns:1fr}.family-preview{grid-template-columns:repeat(2,1fr)}
+      .choices{grid-template-columns:repeat(2,1fr)}.vocab-grid{grid-template-columns:repeat(2,1fr)}
+      .sentence-layout{grid-template-columns:1fr}.sentence-card .avatar{font-size:84px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button id="home" class="pill hidden" onclick="goHome()">🏠 Main Menu</button>
+    <span></span>
+    <div>
+      <button class="pill" style="background:var(--gold)" onclick="openChart()">📖 Word Chart</button>
+      <span class="card" style="padding:8px 14px;margin-left:8px">⭐ <b id="score">0</b></span>
+      <button id="sound" class="pill" onclick="toggleSound()">🔊</button>
+    </div>
+  </header>
+  <main id="app"></main>
+
+  <div id="chart" class="modal-backdrop hidden" onclick="if(event.target===this)closeChart()">
+    <section class="modal">
+      <div class="modal-head">
+        <div><h2 class="title" style="font-size:36px;margin:0;text-align:left">Physical Description Chart</h2></div>
+        <button class="pill" style="background:var(--coral);color:white" onclick="closeChart()">✕ Close</button>
+      </div>
+      <div id="vocab" class="vocab-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const $=s=>document.querySelector(s);
+    let score=0, sound=true, mode='', round=0, target=null, answered=false, selection=[null,null,null];
+    let questions=[];
+
+    const words=[
+      {category:"HEIGHT & BUILD",items:[
+        ["Tall","🧍"],["Short","🧒"],["Well-Built","🏋️"],["Slim","🧑‍🦱"]]},
+      {category:"AGE",items:[
+        ["Baby","👶"],["Young","🧒"],["Middle-Aged","🧑"],["Old","👴"]]},
+      {category:"HAIR",items:[
+        ["Long Hair","👩"],["Short Hair","🧔"],["Curly Hair","🧑🏿‍🦱"],["Straight Hair","👩🏻"]]},
+      {category:"EYES",items:[
+        ["Brown Eyes","👁️"],["Black Eyes","🖤"],["Blue Eyes","💙"],["Green Eyes","💚"]]},
+      {category:"FEATURES",items:[
+        ["Glasses","🤓"],["Beard","🧔"],["Mustache","👨"],["Freckles & Dimples","😊"]]}
+    ];
+    const family=[
+      {name:"My Mom",emoji:"👩",clue:"My mom is tall. She has long hair and brown eyes.",parts:["tall","long hair","brown eyes"]},
+      {name:"My Dad",emoji:"👨",clue:"My dad is tall. He has a beard and short hair.",parts:["tall","a beard","short hair"]},
+      {name:"My Brother",emoji:"🧒",clue:"My brother is young. He has curly hair and glasses.",parts:["young","curly hair","glasses"]},
+      {name:"My Sister",emoji:"👧",clue:"My sister is young and short. She has straight hair.",parts:["short","straight hair","green eyes"]},
+      {name:"My Grandpa",emoji:"👴",clue:"My grandpa is old. He has a gray beard and glasses.",parts:["old","a beard","glasses"]},
+      {name:"My Grandma",emoji:"👵",clue:"My grandma is old and slim. She has blue eyes and glasses.",parts:["old","slim","blue eyes"]},
+      {name:"My Uncle",emoji:"🧔",clue:"My uncle is well-built and middle-aged. He has a mustache.",parts:["well-built","middle-aged","a mustache"]},
+      {name:"My Cousin",emoji:"😊",clue:"My cousin is young. He has freckles and dimples and green eyes.",parts:["young","freckles & dimples","green eyes"]},
+      {name:"My Baby Brother",emoji:"👶",clue:"My baby brother is a baby! He is very short and has black eyes.",parts:["a baby","short","black eyes"]}
+    ];
+    const shuffle=a=>{const b=[...a];for(let i=b.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+    function tone(ok=true){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?659:220;g.gain.value=.12;o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.25);o.stop(c.currentTime+.25)}catch(e){}}
+    function speak(t){tone(true);if("speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+    function toggleSound(){sound=!sound;$("#sound").textContent=sound?"🔊":"🔇"}
+    function updateScore(){ $("#score").textContent=score}
+
+    function renderChart(){
+      $("#vocab").innerHTML=words.map(col=>`<div class="vocab-col"><h3>${col.category}</h3>${col.items.map(w=>`<button class="card word" onclick="speak('${w[0]}')"><span class="avatar" style="display:block">${w[1]}</span><b>${w[0]} 🔊</b></button>`).join("")}</div>`).join("");
+    }
+    function openChart(){tone(false);$("#chart").classList.remove("hidden")}
+    function closeChart(){tone(false);$("#chart").classList.add("hidden")}
+
+    function goHome(){
+      mode="";tone(false);$("#home").classList.add("hidden");renderMenu();
+    }
+    function renderMenu(){
+      $("#app").innerHTML=`
+        <h1 class="title">DESCRIBING MY FAMILY</h1>
+        <div class="card ribbon">Use physical description words to describe your family members!</div>
+        <div class="family-preview">${family.slice(0,4).map(f=>`<div class="card avatar-card"><div><div class="avatar">${f.emoji}</div><div class="relation">${f.name}</div></div></div>`).join("")}</div>
+        <div class="modes">
+          <button class="card mode" onclick="start('guess')"><div class="mode-icon" style="background:#f58b84">🕵️</div><span class="tag" style="background:#ffd15c">Game 1 • Reading Clues</span><h2>Family Detective</h2><p>Read the clue and find the matching family member!</p></button>
+          <button class="card mode" onclick="start('match')"><div class="mode-icon" style="background:#88c999">🎯</div><span class="tag" style="background:#7ec8e3">Game 2 • 20 Words</span><h2>Word &amp; Picture Match</h2><p>Match height, age, hair, eyes, and accessories!</p></button>
+          <button class="card mode" onclick="start('sentence')"><div class="mode-icon" style="background:#ffb26b">✏️</div><span class="tag" style="background:#f58b84;color:white">Game 3 • Speaking &amp; Writing</span><h2>Build a Family Sentence</h2><p>Look at the member and complete the sentences!</p></button>
+        </div>`;
+    }
+    function start(which){
+      mode=which;round=0;answered=false;selection=[null,null,null];tone(true);
+      $("#home").classList.remove("hidden");
+      if(mode==="guess"){questions=shuffle(family).slice(0,6).map(q=>({q,choices:shuffle([q,...shuffle(family.filter(f=>f!==q)).slice(0,3)])}))}
+      if(mode==="match"){const items=shuffle(words.flatMap(c=>c.items.map(([word,emoji])=>({word,emoji,category:c.category})))).slice(0,8);questions=items.map(q=>({q,choices:shuffle([q,...shuffle(items.filter(x=>x.word!==q.word)).slice(0,3)])}))}
+      if(mode==="sentence"){questions=shuffle(family).slice(0,5)}
+      render();
+    }
+    function progress(title){
+      return `<div class="game-head"><h2 class="progress poster">${title}</h2><span class="round">Question ${round+1} of ${questions.length}</span></div>`;
+    }
+    function render(){
+      if(mode==="guess")renderGuess();
+      else if(mode==="match")renderMatch();
+      else renderSentence();
+    }
+    function renderGuess(){
+      const q=questions[round];
+      $("#app").innerHTML=`<div>${progress("🕵️ Family Detective")}
+        <div class="card prompt"><span class="tag" style="background:#ffd15c">🔍 Who am I describing?</span>
+        <button class="pill" onclick="speak('${q.q.clue}')">🔊 Listen</button><h2>"${q.q.clue}"</h2></div>
+        <div class="choices">${q.choices.map((f,i)=>`<button class="card choice" id="c${i}" onclick="guess('${f.name}',${i})"><span class="avatar">${f.emoji}</span><b>${f.name}</b></button>`).join("")}</div>
+        <div id="feedback" class="feedback"></div></div>`;
+    }
+    function guess(name,i){
+      if(answered)return;const q=questions[round];
+      if(name===q.q.name){answered=true;score+=10;updateScore();tone(true);$(`#c${i}`).classList.add("correct");$("#feedback").innerHTML=`<div class="card feedback-inner"><b>🌟 Great job! That's ${q.q.name}!</b><button class="pill" style="background:#ffd15c" onclick="next()">Next Question ➜</button></div>`}
+      else{tone(false);$(`#c${i}`).classList.add("wrong");setTimeout(()=> $(`#c${i}`)?.classList.remove("wrong"),350);$("#feedback").innerHTML=`<div class="card feedback-inner">💡 Not quite! Read the clue carefully and try again!</div>`}
+    }
+    function renderMatch(){
+      const q=questions[round];
+      $("#app").innerHTML=`<div>${progress("🎯 Word & Picture Match")}
+        <div class="card prompt"><span class="tag" style="background:#ffd15c">${q.q.category}</span><h2>Find: <span style="color:#f26a63">${q.q.word}</span> <button class="pill" onclick="speak('${q.q.word}')">🔊</button></h2></div>
+        <div class="choices">${q.choices.map((x,i)=>`<button class="card choice" id="c${i}" onclick="matchWord('${x.word}',${i})"><span class="avatar">${x.emoji}</span><b id="l${i}">Choice ${i+1}</b></button>`).join("")}</div>
+        <div id="feedback" class="feedback"></div></div>`;
+    }
+    function matchWord(word,i){
+      if(answered)return;const q=questions[round];
+      if(word===q.q.word){answered=true;score+=10;updateScore();tone(true);$(`#c${i}`).classList.add("correct");$(`#l${i}`).textContent=word;$("#feedback").innerHTML=`<div class="card feedback-inner"><b>🎉 Awesome! That shows "${word}"!</b><button class="pill" style="background:#ffd15c" onclick="next()">Next Word ➜</button></div>`}
+      else{tone(false);$(`#c${i}`).classList.add("wrong");$(`#l${i}`).textContent=word;setTimeout(()=> $(`#c${i}`)?.classList.remove("wrong"),350);$("#feedback").innerHTML=`<div class="card feedback-inner">✨ Look for "${q.q.word}"!</div>`}
+    }
+    function renderSentence(){
+      const q=questions[round], prefixes=["is","has","and"];
+      $("#app").innerHTML=`<div>${progress("✏️ Build a Family Sentence")}<div class="sentence-layout">
+        <div class="card sentence-card"><span class="avatar">${q.emoji}</span><h2>${q.name}</h2></div>
+        <div class="card sentence-builder"><p>Tap the right words to describe <b>${q.name}</b>:</p>
+        ${q.parts.map((correct,i)=>{const choices=shuffle([correct,...shuffle(wordChoices(correct)).slice(0,2)]);return `<div class="line"><b>${i===0?(q.name+" is"):(i===1?"She/He has":"and")}</b><div>${choices.map(c=>`<button class="pill ${selection[i]===c?"selected":""}" onclick="selectWord(${i},'${c.replace(/'/g,"&#39;")}')">${c}</button>`).join("")}</div><b>.</b></div>`}).join("")}
+        <div style="text-align:right"><button class="pill" style="background:#88c999" onclick="checkSentence()" ${selection.every(Boolean)?"":"disabled"}>Check My Sentences ✓</button></div></div></div><div id="feedback" class="feedback"></div></div>`;
+    }
+    function wordChoices(correct){
+      const pool=["tall","short","young","old","middle-aged","a baby","slim","well-built","long hair","short hair","curly hair","straight hair","brown eyes","blue eyes","black eyes","green eyes","glasses","a beard","a mustache","freckles & dimples"];
+      return pool.filter(x=>x!==correct);
+    }
+    function selectWord(i,c){if(answered)return;selection[i]=c;tone(false);render()}
+    function checkSentence(){
+      const q=questions[round],ok=q.parts.every((p,i)=>selection[i]===p);
+      if(ok){answered=true;score+=15;updateScore();tone(true);render();const sentence=q.parts.map((p,i)=>i===0?`${q.name} is ${selection[i]}.`:i===1?`She/He has ${selection[i]}.`:`and ${selection[i]}.`).join(" ");$("#feedback").innerHTML=`<div class="card feedback-inner"><b>🌟 Wonderful sentences!</b><button class="pill" onclick="speak('${sentence}')">🔊 Read Aloud</button><button class="pill" style="background:#ffd15c" onclick="next()">Next Family Member ➜</button></div>`}
+      else{tone(false);$("#feedback").innerHTML=`<div class="card feedback-inner">💡 Look closely at ${q.name}'s picture and fix any word that doesn't match!</div>`}
+    }
+    function next(){
+      tone(false);round++;answered=false;selection=[null,null,null];
+      if(round>=questions.length)renderSummary();else render();
+    }
+    function renderSummary(){
+      mode="";$("#home").classList.remove("hidden");
+      $("#app").innerHTML=`<div class="card summary"><div style="font-size:54px">🏆 ⭐ 🎉</div><h2>MASHALLAH! GREAT JOB!</h2><p class="poster" style="font-size:22px">You completed all ${questions.length} questions!</p><div class="card" style="display:inline-block;background:#ffd15c;padding:12px 20px">⭐ <b class="poster" style="font-size:28px">Total Score: ${score} Stars</b></div><div class="summary-actions"><button class="pill" style="background:#88c999" onclick="goHome()">🎮 Play Another Game</button><button class="pill" style="background:#7ec8e3" onclick="openChart()">📖 Review Word Chart</button></div></div>`;
+      launchConfetti();
+    }
+    function launchConfetti(){for(let i=0;i<42;i++){const d=document.createElement("div");d.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-20px;width:12px;height:12px;background:${["#f26a63","#ffd15c","#88c999","#7ec8e3"][i%4]};border:2px solid #5a3e2b;z-index:30;transition:transform ${2+Math.random()*2}s linear,top ${2+Math.random()*2}s linear`;document.body.append(d);setTimeout(()=>{d.style.top="105vh";d.style.transform=`rotate(${720+Math.random()*720}deg)`},20);setTimeout(()=>d.remove(),4500)}}
+
+    window.addEventListener("DOMContentLoaded",()=>{renderChart();renderMenu();updateScore()});
+  </script>
+</body>
+</html>
